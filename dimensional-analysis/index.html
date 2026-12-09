@@ -27,8 +27,7 @@ button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:600}
 .sub{color:var(--mute);margin:0 0 22px;max-width:64ch}
 .sub a{color:var(--g)}
-.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:600px){.levels{grid-template-columns:1fr}}
+.levels{display:grid;grid-template-columns:1fr;gap:12px;max-width:640px}
 .lv{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .lv small{font-size:13px;color:var(--mute)}.lv h3{margin:0;font-size:18px;font-weight:600}.lv p{margin:0;color:var(--mute);font-size:15px;flex:1}
 .lv.locked{opacity:.5}.done{color:var(--g);font-size:14px}
@@ -110,7 +109,7 @@ const CONV={
 const P=(id,stem,want,pieces,toolbox,answer,tol)=>({id,stem,want,pieces,toolbox,answer,tol:tol??0.01});
 const W=(t,b)=>({top:[t],bot:b?[b]:[]});
 const LEVELS=[
- {name:'Unit conversions',blurb:'Two pieces: one quantity and one conversion from the toolbox.',pool:[
+ {name:'Unit conversions',blurb:'Two pieces: one quantity and one conversion.',pool:[
   P('c1','Convert {a} to {W:mg}.',W('mg'),{a:{t:'2.5 g',f:q(2.5,'g')}},['g_mg','mg_mcg','kg_lb'],2500),
   P('c2','A patient who is {b} weighs {a}. What is the patient’s weight in {W:kg}?',W('kg'),{a:{t:'154 lb',f:q(154,'lb')},b:{t:'45 years old',f:q(45,'years')}},['kg_lb','g_mg','L_mL'],70),
   P('c3','An infusion runs for {a}. How many {W:minutes} is that?',W('min'),{a:{t:'3.5 hours',f:q(3.5,'hr')}},['hr_min','day_hr','mg_mcg'],210),
@@ -132,7 +131,7 @@ const LEVELS=[
   P('e4','Order: heparin {a} IV. The bag contains {b}. The patient weighs {c}. At what rate in {W:mL/hr} will you set the pump?',W('mL','hr'),{a:{t:'1,200 units/hr',f:r(1200,'units',1,'hr')},b:{t:'25,000 units in 500 mL',f:r(25000,'units',500,'mL')},c:{t:'80 kg',f:q(80,'kg')}},['hr_min','L_mL'],24),
   P('e5','Order: digoxin {a} IV. Available: {b}. The patient’s heart rate is {c}. How many {W:mL} will you give?',W('mL'),{a:{t:'0.125 mg',f:q(0.125,'mg')},b:{t:'250 mcg/mL',f:r(250,'mcg',1,'mL')},c:{t:'72 beats/min',f:r(72,'beats',1,'min')}},['mg_mcg','g_mg','hr_min'],0.5)
  ]},
- {name:'Long chains',blurb:'Weight-based infusions and divided doses. Five or six pieces.',pool:[
+ {name:'Long chains',blurb:'Weight-based infusions and divided doses.',pool:[
   P('f1','Order: dopamine {a} IV for a patient who weighs {b}. The bag contains {c}. The patient is {d}. At what rate in {W:mL/hr} will you set the pump?',W('mL','hr'),{a:{t:'5 mcg/kg/min',f:{top:{v:5,u:['mcg']},bot:{v:1,u:['kg','min']}}},b:{t:'176 lb',f:q(176,'lb')},c:{t:'400 mg in 250 mL',f:r(400,'mg',250,'mL')},d:{t:'64 years old',f:q(64,'years')}},['mg_mcg','kg_lb','hr_min','g_mg'],15),
   P('f2','Order: cefuroxime {a}, divided and given {b}, for a {d} child who weighs {c}. Available: {e}. How many {W:mL per dose} will you give?',W('mL','dose'),{a:{t:'20 mg/kg/day',f:{top:{v:20,u:['mg']},bot:{v:1,u:['kg','day']}}},b:{t:'every 12 hours',f:r(12,'hr',1,'dose')},c:{t:'33 lb',f:q(33,'lb')},d:{t:'3-year-old',f:q(3,'years')},e:{t:'125 mg/5 mL',f:r(125,'mg',5,'mL')}},['day_hr','kg_lb','tsp_mL','g_mg'],6),
   P('f3','Order: regular insulin {a} IV for a patient who weighs {b}. The bag contains {c}. The current blood glucose is {d}. At what rate in {W:mL/hr} will you set the pump?',W('mL','hr'),{a:{t:'0.1 units/kg/hr',f:{top:{v:0.1,u:['units']},bot:{v:1,u:['kg','hr']}}},b:{t:'198 lb',f:q(198,'lb')},c:{t:'100 units in 100 mL',f:r(100,'units',100,'mL')},d:{t:'320 mg/dL',f:r(320,'mg',1,'dL')}},['kg_lb','hr_min','L_mL'],9),
@@ -262,7 +261,7 @@ function act(a,el){
  if(a==='clrB')S.wb=null;
  if(a==='checkWant'){
   if(same([S.wt],p.want.top)&&same(S.wb?[S.wb]:[],p.want.bot)){S.step=1;S.msg=''}
-  else S.msg=S.wb&&!p.want.bot.length?'Reread the question. Is it asking for a single unit or a rate?':'Not quite. Reread the last sentence: what is it asking you to find?';
+  else S.msg=S.wb&&!p.want.bot.length?'Check the question again. Is it asking for a single unit or a rate?':'Not quite. Reread the last sentence: what is it asking you to find?';
  }
  if(a==='toAlign')S.step=2;
  if(a==='drawer')S.drawer=!S.drawer;
