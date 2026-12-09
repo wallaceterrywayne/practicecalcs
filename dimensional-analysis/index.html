@@ -26,6 +26,7 @@ button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 80px}
 h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:600}
 .sub{color:var(--mute);margin:0 0 22px;max-width:64ch}
+.sub a{color:var(--g)}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .lv{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .lv small{font-size:13px;color:var(--mute)}.lv h3{margin:0;font-size:18px;font-weight:600}.lv p{margin:0;color:var(--mute);font-size:15px;flex:1}
@@ -195,7 +196,7 @@ function render(){
  const L=LEVELS[S.lv],st=S.step,want=S.p.want;
  const names=['Want','Have','Align & Cancel','Calculate'];
  const wantU=uj(want.top)+(want.bot.length?'/'+uj(want.bot):'');
- let h=`<div class="top"><a data-act="home">← All levels</a><span>Level ${S.lv+1}: ${L.name}</span><span>Problem ${S.qi+1} of ${S.queue.length}</span></div>
+ let h=`<div class="top"><a data-act="home">← All levels</a><a href="whacc.html" target="_blank" rel="noopener">WHACC method</a><span>Level ${S.lv+1}: ${L.name}</span><span>Problem ${S.qi+1} of ${S.queue.length}</span></div>
  <div class="steps">${names.map((n,i)=>i===st?`<b>${n}</b>`:n).join(' → ')}</div>
  <div class="stem${st<2?' int':''}" id="stem">${stemHTML(st<2)}</div><div class="wh">`;
  /* Want line */
@@ -241,7 +242,7 @@ function render(){
  const a=document.getElementById('ans');if(a&&!a.disabled){a.focus();a.onkeydown=e=>{if(e.key==='Enter')act('checkAns')}}
 }
 function renderHome(){
- app.innerHTML=`<h1>Dimensional Analysis Puzzles</h1><p class="sub">Dimensional analysis works like a small jigsaw puzzle. With the WHACC method, you find what you <b>Want</b>, lay out what you <b>Have</b>, then <b>Align</b> the pieces so units <b>Cancel</b>, and only then <b>Calculate</b>.</p>
+ app.innerHTML=`<h1>Dimensional Analysis Puzzles</h1><p class="sub">Dimensional analysis works like a small jigsaw puzzle. With the WHACC method, you find what you <b>Want</b>, lay out what you <b>Have</b>, then <b>Align</b> the pieces so units <b>Cancel</b>, and only then <b>Calculate</b>. <a href="whacc.html" target="_blank" rel="noopener">Learn how the WHACC method works.</a></p>
  <div class="levels">${LEVELS.map((L,i)=>`<div class="lv${unlocked(i)?'':' locked'}"><small>Level ${i+1}</small><h3>${L.name}</h3><p>${L.blurb}</p>${prog.done[i]?'<span class="done">✓ Completed</span>':''}<button data-act="level" data-i="${i}" ${unlocked(i)?'':'disabled'}>${prog.done[i]?'Play again':'Start'}</button></div>`).join('')}</div>
 `;
 }
