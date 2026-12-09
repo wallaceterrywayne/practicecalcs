@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimensional Analysis Puzzles</title>
+<meta name="description" content="A drag-and-drop dimensional analysis trainer for nursing dosage calculations. Students click the wanted units and the given quantities in the problem text to turn them into fraction tiles, then drag and flip tiles into a chain until units cancel down to the target, and finally enter the computed answer. Laid out like worked notes: Want and Have at the top, the fraction chain below with cancelled units struck through.">
+<meta property="og:title" content="Dimensional Analysis Puzzles">
+<meta property="og:description" content="Drag-and-drop practice for the WHACC method for dimensional analysis.">
+<meta property="og:image" content="https://wallaceterrywayne.github.io/practicecalcs/dimensional-analysis/whacc.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f7,#121615);--card:light-dark(#fff,#1a201e);--ink:light-dark(#1d2523,#e2e8e5);--mute:light-dark(#5f6b67,#97a49f);--g:light-dark(#1d5e4b,#6cc3a3);--g2:light-dark(#e8f2ee,#1c2e27);--red:light-dark(#a33b30,#e5897e);--redg:light-dark(#faeeec,#2e1e1b);--line:light-dark(#d5dbd9,#2e3734);--hi:light-dark(#fff6dc,#3a321c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border-radius:4px;border:1px solid var(--g);padding:8px 16px;min-height:44px;background:var(--g);color:light-dark(#fff,#121615);font-weight:500}
+button.sec{background:transparent;color:var(--g)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+</head>
+<body>
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 80px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 22px;max-width:64ch}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.lv small{font-size:13px;color:var(--mute)}.lv h3{margin:0;font-size:18px;font-weight:600}.lv p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.lv.locked{opacity:.5}.done{color:var(--g);font-size:14px}
+.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px;font-size:14px;color:var(--mute)}
+.top a{color:var(--g);cursor:pointer;text-decoration:none}.top a:hover{text-decoration:underline}
+.steps{font-size:14px;color:var(--mute);margin-bottom:14px}.steps b{color:var(--ink);font-weight:600}
+.stem{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 20px;font-size:18px;line-height:1.7}
+.stem.int .w,.stem.int .piece,.stem.int .wantp{cursor:pointer}
+.stem .wantp.found{background:var(--g2);border-bottom:2px solid var(--g);font-weight:500}
+.stem .piece.found{background:var(--hi);border-bottom:2px solid var(--g)}
+.nope{display:inline-block;animation:nope .3s}@keyframes nope{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.wh{display:grid;gap:10px;margin-top:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:520px){.box{grid-template-columns:1fr;gap:4px}}
+.box.cur{border-color:var(--g);box-shadow:inset 3px 0 0 var(--g)}
+.lab{font-weight:600;font-size:15px;align-self:start;padding-top:2px}
+.lab b{color:var(--ink);font-size:15px;font-weight:600;margin-right:6px}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.msg{margin-top:10px;padding:8px 12px;border-radius:4px;font-size:15px;border-left:3px solid}
+.msg.bad{background:var(--redg);color:var(--red)}.msg.good{background:var(--g2);color:var(--g)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.wantb{display:inline-flex;flex-direction:column;align-items:center;margin:2px 0 10px}
+.slot{min-width:100px;min-height:38px;border:1px dashed var(--mute);border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 10px}
+.slot.empty{color:var(--mute);font-size:13px}
+.wbar{width:100%;height:1.5px;background:var(--ink);margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:38px;padding:4px 12px}
+.chip:hover{border-color:var(--g)}
+.pieces{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.right{margin-left:auto}
+</style>
+<style>
+.tile{display:inline-flex;flex-direction:column;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:5px 10px;min-width:76px;text-align:center;user-select:none;-webkit-user-select:none;touch-action:none;font-variant-numeric:tabular-nums}
+.tile.drag{cursor:grab;border-color:var(--mute)}.tile.drag:hover{border-color:var(--g)}
+.tile .bar{height:1.5px;background:var(--ink);margin:3px 0}
+.tile .one{color:var(--mute)}
+.tile.tool{border-style:dashed}
+.tile.used{opacity:.35;cursor:default}
+.tile.plain{border-color:transparent;background:transparent;padding:5px 4px;min-width:0}
+.u{white-space:nowrap}
+.u.x{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red);color:var(--mute)}
+.u.snap{animation:snap .6s}@keyframes snap{0%{background:var(--hi)}100%{background:transparent}}
+.flipanim{animation:flip .22s}@keyframes flip{0%{transform:scaleY(.1)}100%{transform:none}}
+.lifted{opacity:.25}
+.dragging{position:fixed;z-index:50;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.18);border-color:var(--g)}
+.ins-before{box-shadow:-5px 0 0 -2px var(--g)}
+.work{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.chain{min-height:84px;border:1px dashed var(--line);border-radius:4px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:17px}
+.chain.ins-end{border-color:var(--g)}
+.chain.match{border-style:solid;border-color:var(--g)}
+.anchor{display:inline-flex;align-items:center;gap:6px}
+.times,.eq{color:var(--mute)}
+.empty-c{color:var(--mute);font-size:14px}
+.readout{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;color:var(--red);flex-wrap:wrap}
+.readout.ok{color:var(--g)}
+.readout .tile{border-color:currentColor;color:inherit;min-width:50px;padding:3px 8px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);background:var(--card);border-left:1px solid var(--line);padding:18px;z-index:40;overflow:auto;box-shadow:-8px 0 24px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:12px}
+.wrap.dr{margin-right:min(300px,86vw)}@media(max-width:800px){.wrap.dr{margin-right:auto}}
+.drawer h3{margin:0;font-size:17px;font-weight:600}.drawer .tools{display:flex;flex-wrap:wrap;gap:10px}
+.calc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:17px;margin-top:14px}
+.bigfrac{display:inline-flex;flex-direction:column;align-items:center}
+.bigfrac>div{padding:3px 8px}.bigfrac .bar{height:1.5px;background:var(--ink);align-self:stretch;padding:0}
+input.ans{font:inherit;font-size:18px;width:8em;min-height:44px;padding:6px 10px;border-radius:4px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+input.ans:focus{outline:2px solid var(--g);border-color:transparent}
+.foot{margin-top:28px;font-size:13px;color:var(--mute)}
+.foot a{color:var(--mute);cursor:pointer;text-decoration:underline}
+</style>
+<div class="wrap" id="app"><h1>Dimensional Analysis Puzzles</h1><p class="sub">Loading…</p></div>
+
+<script>
+{
+const fmt=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:4});
+const q=(v,u)=>({top:{v,u:[u]},bot:{v:1,u:[]}});
+const r=(v1,u1,v2,u2)=>({top:{v:v1,u:[].concat(u1)},bot:{v:v2,u:[].concat(u2)}});
+const CONV={
+ g_mg:r(1000,'mg',1,'g'), mg_mcg:r(1000,'mcg',1,'mg'), kg_lb:r(2.2,'lb',1,'kg'),
+ hr_min:r(60,'min',1,'hr'), L_mL:r(1000,'mL',1,'L'), day_hr:r(24,'hr',1,'day'), tsp_mL:r(5,'mL',1,'tsp')
+};
+const P=(id,stem,want,pieces,toolbox,answer,tol)=>({id,stem,want,pieces,toolbox,answer,tol:tol??0.01});
+const W=(t,b)=>({top:[t],bot:b?[b]:[]});
+const LEVELS=[
+ {name:'Unit conversions',blurb:'Two pieces: one quantity and one conversion from the toolbox.',pool:[
+  P('c1','Convert {a} to {W:mg}.',W('mg'),{a:{t:'2.5 g',f:q(2.5,'g')}},['g_mg','mg_mcg','kg_lb'],2500),
+  P('c2','A patient who is {b} weighs {a}. What is the patient’s weight in {W:kg}?',W('kg'),{a:{t:'154 lb',f:q(154,'lb')},b:{t:'45 years old',f:q(45,'years')}},['kg_lb','g_mg','L_mL'],70),
+  P('c3','An infusion runs for {a}. How many {W:minutes} is that?',W('min'),{a:{t:'3.5 hours',f:q(3.5,'hr')}},['hr_min','day_hr','mg_mcg'],210),
+  P('c4','The order is digoxin {a}. How many {W:mcg} is that?',W('mcg'),{a:{t:'0.25 mg',f:q(0.25,'mg')}},['mg_mcg','g_mg','kg_lb'],250),
+  P('c5','During a {b} shift, a patient drank {a} of fluid. How many {W:mL} is that?',W('mL'),{a:{t:'1.5 L',f:q(1.5,'L')},b:{t:'12-hour',f:q(12,'hr')}},['L_mL','tsp_mL','hr_min'],1500)
+ ]},
+ {name:'One-step doses',blurb:'An order and what’s on hand. Watch for information you don’t need.',pool:[
+  P('d1','Order: amoxicillin {a} PO. Available: oral suspension {b}. The child weighs {c}. How many {W:mL} will you give?',W('mL'),{a:{t:'500 mg',f:q(500,'mg')},b:{t:'250 mg/5 mL',f:r(250,'mg',5,'mL')},c:{t:'22 kg',f:q(22,'kg')}},['g_mg','tsp_mL'],10),
+  P('d2','Order: metoprolol {a} PO daily. Available: {b}. The patient is {c}. How many {W:tablets} will you give?',W('tab'),{a:{t:'25 mg',f:q(25,'mg')},b:{t:'50 mg tablets',f:r(50,'mg',1,'tab')},c:{t:'68 years old',f:q(68,'years')}},['g_mg','mg_mcg'],0.5),
+  P('d3','Order: furosemide {a} IV push, given over {c}. Available: {b}. How many {W:mL} will you draw up?',W('mL'),{a:{t:'40 mg',f:q(40,'mg')},b:{t:'10 mg/mL',f:r(10,'mg',1,'mL')},c:{t:'2 minutes',f:q(2,'min')}},['g_mg','hr_min'],4),
+  P('d4','Order: ondansetron {a} PO {c}. Available: {b}. How many {W:tablets per dose} will you give?',W('tab','dose'),{a:{t:'8 mg',f:r(8,'mg',1,'dose')},b:{t:'4 mg tablets',f:r(4,'mg',1,'tab')},c:{t:'every 8 hours',f:r(8,'hr',1,'dose')}},['g_mg','mg_mcg','day_hr'],2),
+  P('d5','Order: heparin {a} subcut. The patient weighs {c}. Available: {b}. How many {W:mL} will you give?',W('mL'),{a:{t:'5,000 units',f:q(5000,'units')},b:{t:'10,000 units/mL',f:r(10000,'units',1,'mL')},c:{t:'80 kg',f:q(80,'kg')}},['kg_lb','L_mL'],0.5),
+  P('d6','Infuse {a} of normal saline over {b}. The patient weighs {c}. At what rate in {W:mL/hr} will you set the pump?',W('mL','hr'),{a:{t:'1,000 mL',f:q(1000,'mL')},b:{t:'8 hours',f:q(8,'hr')},c:{t:'70 kg',f:q(70,'kg')}},['hr_min','L_mL'],125)
+ ]},
+ {name:'Multi-step problems',blurb:'Conversions inside dose and rate problems.',pool:[
+  P('e1','Order: cephalexin {a} PO. Available: {b}. The patient weighs {c}. How many {W:capsules} will you give?',W('cap'),{a:{t:'0.5 g',f:q(0.5,'g')},b:{t:'250 mg capsules',f:r(250,'mg',1,'cap')},c:{t:'60 kg',f:q(60,'kg')}},['g_mg','mg_mcg','kg_lb'],2),
+  P('e2','Order: {a} PO for a {d} child who weighs {b}. Available: {c}. How many {W:mL} will you give?',W('mL'),{a:{t:'15 mg/kg',f:r(15,'mg',1,'kg')},b:{t:'44 lb',f:q(44,'lb')},c:{t:'100 mg/5 mL',f:r(100,'mg',5,'mL')},d:{t:'6-year-old',f:q(6,'years')}},['kg_lb','g_mg','tsp_mL'],15),
+  P('e3','Infuse {a} of D5W over {b}. The tubing drop factor is {c}. The patient is {d}. How many {W:gtt/min} will you set? Round to the nearest whole number.',W('gtt','min'),{a:{t:'500 mL',f:q(500,'mL')},b:{t:'4 hours',f:q(4,'hr')},c:{t:'15 gtt/mL',f:r(15,'gtt',1,'mL')},d:{t:'75 years old',f:q(75,'years')}},['hr_min','L_mL','day_hr'],31,0),
+  P('e4','Order: heparin {a} IV. The bag contains {b}. The patient weighs {c}. At what rate in {W:mL/hr} will you set the pump?',W('mL','hr'),{a:{t:'1,200 units/hr',f:r(1200,'units',1,'hr')},b:{t:'25,000 units in 500 mL',f:r(25000,'units',500,'mL')},c:{t:'80 kg',f:q(80,'kg')}},['hr_min','L_mL'],24),
+  P('e5','Order: digoxin {a} IV. Available: {b}. The patient’s heart rate is {c}. How many {W:mL} will you give?',W('mL'),{a:{t:'0.125 mg',f:q(0.125,'mg')},b:{t:'250 mcg/mL',f:r(250,'mcg',1,'mL')},c:{t:'72 beats/min',f:r(72,'beats',1,'min')}},['mg_mcg','g_mg','hr_min'],0.5)
+ ]},
+ {name:'Long chains',blurb:'Weight-based infusions and divided doses. Five or six pieces.',pool:[
+  P('f1','Order: dopamine {a} IV for a patient who weighs {b}. The bag contains {c}. The patient is {d}. At what rate in {W:mL/hr} will you set the pump?',W('mL','hr'),{a:{t:'5 mcg/kg/min',f:{top:{v:5,u:['mcg']},bot:{v:1,u:['kg','min']}}},b:{t:'176 lb',f:q(176,'lb')},c:{t:'400 mg in 250 mL',f:r(400,'mg',250,'mL')},d:{t:'64 years old',f:q(64,'years')}},['mg_mcg','kg_lb','hr_min','g_mg'],15),
+  P('f2','Order: cefuroxime {a}, divided and given {b}, for a {d} child who weighs {c}. Available: {e}. How many {W:mL per dose} will you give?',W('mL','dose'),{a:{t:'20 mg/kg/day',f:{top:{v:20,u:['mg']},bot:{v:1,u:['kg','day']}}},b:{t:'every 12 hours',f:r(12,'hr',1,'dose')},c:{t:'33 lb',f:q(33,'lb')},d:{t:'3-year-old',f:q(3,'years')},e:{t:'125 mg/5 mL',f:r(125,'mg',5,'mL')}},['day_hr','kg_lb','tsp_mL','g_mg'],6),
+  P('f3','Order: regular insulin {a} IV for a patient who weighs {b}. The bag contains {c}. The current blood glucose is {d}. At what rate in {W:mL/hr} will you set the pump?',W('mL','hr'),{a:{t:'0.1 units/kg/hr',f:{top:{v:0.1,u:['units']},bot:{v:1,u:['kg','hr']}}},b:{t:'198 lb',f:q(198,'lb')},c:{t:'100 units in 100 mL',f:r(100,'units',100,'mL')},d:{t:'320 mg/dL',f:r(320,'mg',1,'dL')}},['kg_lb','hr_min','L_mL'],9),
+  P('f4','Order: lidocaine {a} IV. The bag contains {b}. The tubing drop factor is {c}. The patient weighs {d}. How many {W:gtt/min} will you set?',W('gtt','min'),{a:{t:'2 mg/min',f:r(2,'mg',1,'min')},b:{t:'2 g in 500 mL',f:r(2,'g',500,'mL')},c:{t:'60 gtt/mL',f:r(60,'gtt',1,'mL')},d:{t:'82 kg',f:q(82,'kg')}},['g_mg','mg_mcg','hr_min'],30)
+ ]}
+];
+const PER=3, KEY='whacc.puzzle.v1';
+let prog={done:{},all:false};
+try{prog=Object.assign(prog,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+let S={screen:'home'};
+const app=document.getElementById('app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const same=(a,b)=>a.slice().sort().join('|')===b.slice().sort().join('|');
+const orient=t=>t.flipped?{top:t.f.bot,bot:t.f.top}:t.f;
+const startsWant=o=>S.p.want.top.some(u=>o.top.u.includes(u))||S.p.want.bot.some(u=>o.bot.u.includes(u));
+const unlocked=()=>true;
+
+function startLevel(i){S={screen:'play',lv:i,queue:shuffle(LEVELS[i].pool).slice(0,PER),qi:0};load()}
+function load(){
+ const p=S.queue[S.qi];
+ Object.assign(S,{p,step:0,wt:null,wb:null,found:[],tiles:{},chain:[],toolFlip:{},drawer:false,msg:'',ctr:0,prev:new Set(),flipKey:null,tries:0,res:null,av:'',shown:false});
+ for(const id in p.pieces)S.tiles['h-'+id]={key:'h-'+id,f:p.pieces[id].f,flipped:false,src:'have'};
+ render();
+}
+function compute(){
+ const tok=[];
+ S.chain.forEach(key=>{const o=orient(S.tiles[key]);
+  o.top.u.forEach((u,k)=>tok.push({id:key+'|t|'+k,u,s:'t'}));
+  o.bot.u.forEach((u,k)=>tok.push({id:key+'|b|'+k,u,s:'b'}))});
+ const x=new Set,lt=[],lb=[];
+ for(const u of new Set(tok.map(t=>t.u))){
+  const T=tok.filter(t=>t.u===u&&t.s==='t'),B=tok.filter(t=>t.u===u&&t.s==='b'),n=Math.min(T.length,B.length);
+  T.slice(0,n).concat(B.slice(0,n)).forEach(t=>x.add(t.id));
+  for(let i=n;i<T.length;i++)lt.push(u);for(let i=n;i<B.length;i++)lb.push(u);
+ }
+ const first=S.chain.length>0&&startsWant(orient(S.tiles[S.chain[0]]));
+ return {x,lt,lb,first,match:S.chain.length>0&&same(lt,S.p.want.top)&&same(lb,S.p.want.bot)};
+}
+const uj=a=>a.join('·');
+function partHTML(part,key,side,x,fresh){
+ if(!part.u.length&&part.v===1)return '<div class="one">1</div>';
+ return `<div>${fmt(part.v)} ${part.u.map((u,k)=>{const id=key+'|'+side+'|'+k;return `<span class="u${x&&x.has(id)?' x':''}${fresh&&fresh.has(id)?' snap':''}">${u}</span>`}).join('·')}</div>`;
+}
+function tileHTML(t,origin,x,fresh,extra=''){
+ const o=orient(t);
+ return `<div class="tile${origin?' drag':''}${t.src==='tool'?' tool':''} ${extra}" data-key="${t.key}" data-origin="${origin||''}">${partHTML(o.top,t.key,'t',x,fresh)}<div class="bar"></div>${partHTML(o.bot,t.key,'b',x,fresh)}</div>`;
+}
+const fracHTML=(t,b,c='')=>`<div class="tile ${c}"><div>${uj(t)||'1'}</div>${b.length?`<div class="bar"></div><div>${uj(b)}</div>`:''}</div>`;
+function stemHTML(inter){
+ return S.p.stem.split(/(\{\w\}|\{W:[^}]+\})/).map(s=>{
+  const w=s.match(/^\{W:([^}]+)\}$/);
+  if(w)return `<span class="wantp${S.step>0?' found':''}" data-want="1">${w[1]}</span>`;
+  const m=s.match(/^\{(\w)\}$/);
+  if(m){const pc=S.p.pieces[m[1]];return `<span class="piece${S.found.includes(m[1])?' found':''}" data-pid="${m[1]}">${pc.t}</span>`}
+  return inter?s.split(/(\s+)/).map(w=>/\S/.test(w)?`<span class="w">${w}</span>`:w).join(''):s;
+ }).join('');
+}
+function render(){
+ if(S.screen==='home')return renderHome();
+ if(S.screen==='done')return renderDone();
+ const L=LEVELS[S.lv],st=S.step,want=S.p.want;
+ const names=['Want','Have','Align & Cancel','Calculate'];
+ const wantU=uj(want.top)+(want.bot.length?'/'+uj(want.bot):'');
+ let h=`<div class="top"><a data-act="home">← All levels</a><span>Level ${S.lv+1}: ${L.name}</span><span>Problem ${S.qi+1} of ${S.queue.length}</span></div>
+ <div class="steps">${names.map((n,i)=>i===st?`<b>${n}</b>`:n).join(' → ')}</div>
+ <div class="stem${st<2?' int':''}" id="stem">${stemHTML(st<2)}</div><div class="wh">`;
+ /* Want line */
+ h+=`<div class="box${st===0?' cur':''}"><div class="lab">Want</div><div class="cnt">`;
+ h+=st===0?`<p class="hint" style="margin:0">Click the units the question asks you to find in the problem statement.</p>${S.msg?`<div class="msg bad">${S.msg}</div>`:''}`:`<div class="pieces">${fracHTML(want.top,want.bot,'plain')}</div>`;
+ h+='</div></div>';
+ /* Have line */
+ const n=Object.keys(S.p.pieces).length;
+ h+=`<div class="box${st===1?' cur':''}" id="tray"><div class="lab">Have</div><div class="cnt">`;
+ if(st===0)h+='<p class="hint" style="margin:0">—</p>';
+ else{
+  if(st===1)h+=`<p class="hint" style="margin:0 0 8px">Click every quantity the problem gives you. Don\u2019t worry if the quantity is relevant or not yet.</p>`;
+  if(st===2)h+=`<p class="hint" style="margin:0 0 8px">Drag pieces into the chain. Click a piece to flip it. Drag a piece back here to remove it.</p>`;
+  h+=`<div class="pieces">${S.found.map(id=>{const k='h-'+id,t=S.tiles[k];
+   if(st===1)return tileHTML(t);if(st===2)return S.chain.includes(k)?tileHTML(t,null,null,null,'used'):tileHTML(t,'tray');
+   return tileHTML(t,null,null,null,S.chain.includes(k)?'':'used')}).join('')}</div>`;
+  if(st===1)h+=`<div class="row"><button data-act="toAlign" ${S.found.length===n?'':'disabled'}>Continue</button></div>`;
+ }
+ h+='</div></div></div>';
+ /* Work area */
+ if(st>=2){
+  const c=compute(),fresh=st===2?new Set([...c.x].filter(i=>!S.prev.has(i))):null;if(st===2)S.prev=c.x;
+  const ok=c.match&&c.first;
+  h+=`<div class="work"><div class="chain" id="chain"><div class="anchor">x ${fracHTML(want.top,want.bot,'plain')}<span class="eq">=</span></div>${S.chain.length?S.chain.map((k,i)=>(i?'<span class="times">×</span>':'')+tileHTML(S.tiles[k],st===2?'chain':null,c.x,fresh)).join(''):'<span class="empty-c">Drag your first piece here, and flip as necessary to align.</span>'}</div>`;
+  if(st===2){
+   h+=`<div class="readout${ok?' ok':''}">Current units: ${S.chain.length?fracHTML(c.lt,c.lb):'none'}${S.chain.length&&!c.first?'<span>The first piece needs a Want unit in the matching position.</span>':''}</div>
+   ${S.msg?`<div class="msg bad">${S.msg}</div>`:''}
+   <div class="row"><button data-act="toCalc" ${ok?'':'disabled'}>Continue</button><button class="sec right" data-act="drawer">${S.drawer?'Hide':'Show'} conversions</button></div>`;
+  }else{
+   const tv=[],bv=[];
+   S.chain.forEach(k=>{const o=orient(S.tiles[k]);tv.push(fmt(o.top.v));bv.push(fmt(o.bot.v))});
+   const top=tv.join(' × ')+(c.lt.length?' '+uj(c.lt):''),bot=bv.join(' × ')+(c.lb.length?' '+uj(c.lb):'');
+   h+=`<div class="calc"><span>x ${wantU} =</span><div class="bigfrac"><div>${top}</div><div class="bar"></div><div>${bot}</div></div><span>=</span>
+   <input class="ans" id="ans" inputmode="decimal" placeholder="answer" value="${S.av||''}" ${S.res==='ok'?'disabled':''}><span>${wantU}</span></div>
+   <div class="row">${S.res==='ok'?`<button data-act="next">${S.qi+1<S.queue.length?'Next problem':'Finish level'}</button>`:`<button data-act="checkAns">Check answer</button>${S.tries>=2&&!S.shown?'<button class="sec" data-act="show">Show answer</button>':''}`}</div>
+   ${S.res==='ok'?`<div class="msg good">Correct: ${fmt(S.p.answer)} ${wantU}</div>`:S.res==='bad'?`<div class="msg bad">Not quite. The units are right, so check the arithmetic.${S.shown?` The answer is ${fmt(S.p.answer)} ${wantU}.`:''}</div>`:''}`;
+  }
+  h+='</div>';
+ }
+ if(st===2&&S.drawer)h+=`<div class="drawer" id="drawer"><h3>Conversions</h3><p class="hint" style="margin:0">Conversion factors you bring yourself. Drag one into the chain; click to flip it.</p><div class="tools">${S.p.toolbox.map(id=>tileHTML({key:'tool:'+id,f:CONV[id],flipped:!!S.toolFlip[id],src:'tool'},'tool')).join('')}</div><button class="sec" data-act="drawer">Close</button></div>`;
+ app.innerHTML=h;app.classList.toggle('dr',st===2&&!!S.drawer);
+ if(S.flipKey){const el=app.querySelector(`[data-key="${CSS.escape(S.flipKey)}"]`);el&&el.classList.add('flipanim');S.flipKey=null}
+ const a=document.getElementById('ans');if(a&&!a.disabled){a.focus();a.onkeydown=e=>{if(e.key==='Enter')act('checkAns')}}
+}
+function renderHome(){
+ app.innerHTML=`<h1>Dimensional Analysis Puzzles</h1><p class="sub">Dimensional analysis works like a small jigsaw puzzle. With the WHACC method, you find what you <b>Want</b>, lay out what you <b>Have</b>, then <b>Align</b> the pieces so units <b>Cancel</b>, and only then <b>Calculate</b>.</p>
+ <div class="levels">${LEVELS.map((L,i)=>`<div class="lv${unlocked(i)?'':' locked'}"><small>Level ${i+1}</small><h3>${L.name}</h3><p>${L.blurb}</p>${prog.done[i]?'<span class="done">✓ Completed</span>':''}<button data-act="level" data-i="${i}" ${unlocked(i)?'':'disabled'}>${prog.done[i]?'Play again':'Start'}</button></div>`).join('')}</div>
+`;
+}
+function renderDone(){
+ const n=S.lv+1<LEVELS.length;
+ app.innerHTML=`<h1>Level ${S.lv+1} complete</h1><p class="sub">Every chain you built started with a Want unit and stopped as soon as the units matched.</p>
+ <div class="row">${n?`<button data-act="level" data-i="${S.lv+1}">Level ${S.lv+2}: ${LEVELS[S.lv+1].name} →</button>`:''}<button class="sec" data-act="level" data-i="${S.lv}">Replay with new problems</button><button class="sec" data-act="home">All levels</button></div>`;
+}
+function act(a,el){
+ const p=S.p;
+ if(a==='home'){S={screen:'home'};return render()}
+ if(a==='level')return startLevel(+el.dataset.i);
+ if(a==='all'){prog.all=!prog.all;save();return render()}
+ if(a==='unit'){const u=el.dataset.u;if(!S.wt)S.wt=u;else S.wb=u;S.msg=''}
+ if(a==='clrT'){S.wt=S.wb;S.wb=null}
+ if(a==='clrB')S.wb=null;
+ if(a==='checkWant'){
+  if(same([S.wt],p.want.top)&&same(S.wb?[S.wb]:[],p.want.bot)){S.step=1;S.msg=''}
+  else S.msg=S.wb&&!p.want.bot.length?'Reread the question. Is it asking for a single unit or a rate?':'Not quite. Reread the last sentence: what is it asking you to find?';
+ }
+ if(a==='toAlign')S.step=2;
+ if(a==='drawer')S.drawer=!S.drawer;
+ if(a==='toCalc'){S.step=3;S.drawer=false}
+ if(a==='checkAns'){
+  S.av=document.getElementById('ans').value;const v=parseFloat((S.av||'').replace(/,/g,''));
+  if(isNaN(v))return;
+  if(Math.abs(v-p.answer)<=p.tol+1e-9)S.res='ok';else{S.res='bad';S.tries++}
+ }
+ if(a==='show'){S.shown=true}
+ if(a==='next'){S.qi++;if(S.qi>=S.queue.length){prog.done[S.lv]=true;save();S.screen='done'}else return load()}
+ render();
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(b&&!b.disabled)return act(b.dataset.act,b);
+ if(S.screen==='play'&&S.step<2){
+  const wp=e.target.closest('.wantp'),pc=e.target.closest('.piece');
+  if(S.step===0){
+   if(wp){S.step=1;S.msg='';return render()}
+   if(pc){S.msg='That\u2019s information you Have. What is the question asking you to find?';return render()}
+  }else{
+   if(wp)return;
+   if(pc){const id=pc.dataset.pid;if(!S.found.includes(id)){S.found.push(id);render()}return}
+  }
+  const w=e.target.closest('.w');if(w){w.classList.remove('nope');void w.offsetWidth;w.classList.add('nope')}
+ }
+});
+/* drag, drop and flip with pointer events (mouse, pen and touch) */
+let D=null;
+document.addEventListener('pointerdown',e=>{
+ const t=e.target.closest('.tile.drag');if(!t||S.step!==2)return;
+ e.preventDefault();const r0=t.getBoundingClientRect();
+ D={el:t,key:t.dataset.key,origin:t.dataset.origin,x:e.clientX,y:e.clientY,dx:e.clientX-r0.left,dy:e.clientY-r0.top,on:false,zone:null,idx:0};
+ t.setPointerCapture(e.pointerId);
+});
+document.addEventListener('pointermove',e=>{
+ if(!D)return;
+ if(!D.on){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<6)return;D.on=true;D.g=D.el.cloneNode(true);D.g.classList.add('dragging');document.body.append(D.g);D.el.classList.add('lifted')}
+ D.g.style.left=(e.clientX-D.dx)+'px';D.g.style.top=(e.clientY-D.dy)+'px';
+ document.querySelectorAll('.ins-before').forEach(x=>x.classList.remove('ins-before'));
+ const ch=document.getElementById('chain');ch&&ch.classList.remove('ins-end');
+ const under=document.elementFromPoint(e.clientX,e.clientY);
+ D.zone=under&&under.closest('#chain')?'chain':under&&under.closest('#tray,#drawer')?'tray':null;
+ if(D.zone==='chain'){
+  const els=[...ch.querySelectorAll('.tile.drag')].filter(x=>x!==D.el);let i=0;
+  for(;i<els.length;i++){const b=els[i].getBoundingClientRect();if(e.clientY<b.top||(e.clientY<b.bottom&&e.clientX<b.left+b.width/2))break}
+  D.idx=i;if(i<els.length)els[i].classList.add('ins-before');else ch.classList.add('ins-end');
+ }
+});
+document.addEventListener('pointerup',()=>{
+ if(!D)return;const d=D;D=null;
+ if(!d.on){
+  if(d.origin==='tool'){const id=d.key.slice(5);S.toolFlip[id]=!S.toolFlip[id]}else S.tiles[d.key].flipped=!S.tiles[d.key].flipped;
+  S.flipKey=d.key;S.msg='';return render();
+ }
+ d.g.remove();drop(d.key,d.origin,d.zone,d.idx);
+});
+document.addEventListener('pointercancel',()=>{if(D){D.g&&D.g.remove();D=null;render()}});
+function drop(key,origin,zone,idx){
+ S.msg='';
+ if(zone==='chain'){
+  let k=key,made=false;
+  if(origin==='tool'){const id=key.slice(5);k='t-'+id+'-'+(++S.ctr);S.tiles[k]={key:k,f:CONV[id],flipped:!!S.toolFlip[id],src:'tool'};made=true}
+  const nc=S.chain.filter(x=>x!==k);idx=Math.min(idx,nc.length);
+  if(idx===0&&!startsWant(orient(S.tiles[k]))){
+   S.msg='Start the chain with a piece that holds a unit you Want, in the same spot (top or bottom) as in your Want. Tap a piece to flip it.';
+   if(made)delete S.tiles[k];return render();
+  }
+  nc.splice(idx,0,k);S.chain=nc;
+ }else if(zone==='tray'&&origin==='chain'){
+  S.chain=S.chain.filter(x=>x!==key);if(S.tiles[key].src==='tool')delete S.tiles[key];
+ }
+ render();
+}
+render();
+}
+</script>
+</body>
+</html>
