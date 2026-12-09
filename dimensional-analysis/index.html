@@ -27,7 +27,8 @@ button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:600}
 .sub{color:var(--mute);margin:0 0 22px;max-width:64ch}
 .sub a{color:var(--g)}
-.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.levels{grid-template-columns:1fr}}
 .lv{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .lv small{font-size:13px;color:var(--mute)}.lv h3{margin:0;font-size:18px;font-weight:600}.lv p{margin:0;color:var(--mute);font-size:15px;flex:1}
 .lv.locked{opacity:.5}.done{color:var(--g);font-size:14px}
