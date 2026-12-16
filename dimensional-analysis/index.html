@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dimensional Analysis Puzzles</title>
-<meta name="description" content="A drag-and-drop dimensional analysis trainer for nursing dosage calculations. Students click the wanted units and the given quantities in the problem text to turn them into fraction tiles, then drag and flip tiles into a chain until units cancel down to the target, and finally enter the computed answer. Laid out like worked notes: Want and Have at the top, the fraction chain below with cancelled units struck through.">
-<meta property="og:title" content="Dimensional Analysis Puzzles">
+<title>Dimensional Analysis Trainer</title>
+<meta name="description" content="A drag-and-drop dimensional analysis app for nursing dosage calculations. Students click the wanted units and the given quantities in the problem text to turn them into fraction tiles, then drag and flip tiles into a chain until units cancel down to the target, and finally enter the computed answer. Laid out like worked notes: Want and Have at the top, the fraction chain below with cancelled units struck through.">
+<meta property="og:title" content="Dimensional Analysis Trainer">
 <meta property="og:description" content="Drag-and-drop practice for the WHACC method for dimensional analysis.">
 <meta property="og:image" content="https://wallaceterrywayne.github.io/practicecalcs/dimensional-analysis/whacc.png">
 <style>
@@ -109,14 +109,14 @@ const CONV={
 const P=(id,stem,want,pieces,toolbox,answer,tol)=>({id,stem,want,pieces,toolbox,answer,tol:tol??0.01});
 const W=(t,b)=>({top:[t],bot:b?[b]:[]});
 const LEVELS=[
- {name:'Unit conversions',blurb:'Two pieces: one quantity and one conversion.',pool:[
+ {name:'Unit conversions',blurb:'One quantity and one conversion.',pool:[
   P('c1','Convert {a} to {W:mg}.',W('mg'),{a:{t:'2.5 g',f:q(2.5,'g')}},['g_mg','mg_mcg','kg_lb'],2500),
   P('c2','A patient who is {b} weighs {a}. What is the patient’s weight in {W:kg}?',W('kg'),{a:{t:'154 lb',f:q(154,'lb')},b:{t:'45 years old',f:q(45,'years')}},['kg_lb','g_mg','L_mL'],70),
   P('c3','An infusion runs for {a}. How many {W:minutes} is that?',W('min'),{a:{t:'3.5 hours',f:q(3.5,'hr')}},['hr_min','day_hr','mg_mcg'],210),
   P('c4','The order is digoxin {a}. How many {W:mcg} is that?',W('mcg'),{a:{t:'0.25 mg',f:q(0.25,'mg')}},['mg_mcg','g_mg','kg_lb'],250),
   P('c5','During a {b} shift, a patient drank {a} of fluid. How many {W:mL} is that?',W('mL'),{a:{t:'1.5 L',f:q(1.5,'L')},b:{t:'12-hour',f:q(12,'hr')}},['L_mL','tsp_mL','hr_min'],1500)
  ]},
- {name:'One-step doses',blurb:'An order and what’s on hand. Watch for information you don’t need.',pool:[
+ {name:'One-step doses',blurb:'An order and what’s on hand.',pool:[
   P('d1','Order: amoxicillin {a} PO. Available: oral suspension {b}. The child weighs {c}. How many {W:mL} will you give?',W('mL'),{a:{t:'500 mg',f:q(500,'mg')},b:{t:'250 mg/5 mL',f:r(250,'mg',5,'mL')},c:{t:'22 kg',f:q(22,'kg')}},['g_mg','tsp_mL'],10),
   P('d2','Order: metoprolol {a} PO daily. Available: {b}. The patient is {c}. How many {W:tablets} will you give?',W('tab'),{a:{t:'25 mg',f:q(25,'mg')},b:{t:'50 mg tablets',f:r(50,'mg',1,'tab')},c:{t:'68 years old',f:q(68,'years')}},['g_mg','mg_mcg'],0.5),
   P('d3','Order: furosemide {a} IV push, given over {c}. Available: {b}. How many {W:mL} will you draw up?',W('mL'),{a:{t:'40 mg',f:q(40,'mg')},b:{t:'10 mg/mL',f:r(10,'mg',1,'mL')},c:{t:'2 minutes',f:q(2,'min')}},['g_mg','hr_min'],4),
