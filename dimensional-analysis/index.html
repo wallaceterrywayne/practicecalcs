@@ -242,7 +242,7 @@ function render(){
  const a=document.getElementById('ans');if(a&&!a.disabled){a.focus();a.onkeydown=e=>{if(e.key==='Enter')act('checkAns')}}
 }
 function renderHome(){
- app.innerHTML=`<h1>Dimensional Analysis Puzzles</h1><p class="sub">Dimensional analysis works like a small jigsaw puzzle. With the WHACC method, you find what you <b>Want</b>, lay out what you <b>Have</b>, then <b>Align</b> the pieces so units <b>Cancel</b>, and only then <b>Calculate</b>. <a href="whacc.html" target="_blank" rel="noopener">Learn how the WHACC method works.</a></p>
+ app.innerHTML=`<h1>Dimensional Analysis Trainer</h1><p class="sub">Dimensional analysis works like a small jigsaw puzzle. With the WHACC method, you find what you <b>Want</b>, lay out what you <b>Have</b>, then <b>Align</b> the pieces so units <b>Cancel</b>, and only then <b>Calculate</b>. <a href="whacc.html" target="_blank" rel="noopener">Learn how the WHACC method works.</a></p>
  <div class="levels">${LEVELS.map((L,i)=>`<div class="lv${unlocked(i)?'':' locked'}"><small>Level ${i+1}</small><h3>${L.name}</h3><p>${L.blurb}</p>${prog.done[i]?'<span class="done">✓ Completed</span>':''}<button data-act="level" data-i="${i}" ${unlocked(i)?'':'disabled'}>${prog.done[i]?'Play again':'Start'}</button></div>`).join('')}</div>
 `;
 }
