@@ -95,7 +95,7 @@ input.ans:focus{outline:2px solid var(--g);border-color:transparent}
 .foot{margin-top:28px;font-size:13px;color:var(--mute)}
 .foot a{color:var(--mute);cursor:pointer;text-decoration:underline}
 </style>
-<div class="wrap" id="app"><h1>Dimensional Analysis Puzzles</h1><p class="sub">Loading…</p></div>
+<div class="wrap" id="app"><h1>Dimensional Analysis Trainer</h1><p class="sub">Loading…</p></div>
 
 <script>
 {
@@ -201,14 +201,14 @@ function render(){
  <div class="stem${st<2?' int':''}" id="stem">${stemHTML(st<2)}</div><div class="wh">`;
  /* Want line */
  h+=`<div class="box${st===0?' cur':''}"><div class="lab">Want</div><div class="cnt">`;
- h+=st===0?`<p class="hint" style="margin:0">Click the units the question asks you to find in the problem statement.</p>${S.msg?`<div class="msg bad">${S.msg}</div>`:''}`:`<div class="pieces">${fracHTML(want.top,want.bot,'plain')}</div>`;
+ h+=st===0?`<p class="hint" style="margin:0">Click the units the question asks you to find in text of the problem statement.</p>${S.msg?`<div class="msg bad">${S.msg}</div>`:''}`:`<div class="pieces">${fracHTML(want.top,want.bot,'plain')}</div>`;
  h+='</div></div>';
  /* Have line */
  const n=Object.keys(S.p.pieces).length;
  h+=`<div class="box${st===1?' cur':''}" id="tray"><div class="lab">Have</div><div class="cnt">`;
  if(st===0)h+='<p class="hint" style="margin:0">—</p>';
  else{
-  if(st===1)h+=`<p class="hint" style="margin:0 0 8px">Click every quantity the problem gives you. Don\u2019t worry if the quantity is relevant or not yet.</p>`;
+  if(st===1)h+=`<p class="hint" style="margin:0 0 8px">Click every quantity in the text of the problem statement. Don\u2019t worry if the quantity is relevant or not yet.</p>`;
   if(st===2)h+=`<p class="hint" style="margin:0 0 8px">Drag pieces into the chain. Click a piece to flip it. Drag a piece back here to remove it.</p>`;
   h+=`<div class="pieces">${S.found.map(id=>{const k='h-'+id,t=S.tiles[k];
    if(st===1)return tileHTML(t);if(st===2)return S.chain.includes(k)?tileHTML(t,null,null,null,'used'):tileHTML(t,'tray');
